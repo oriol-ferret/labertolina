@@ -1,4 +1,9 @@
 document.addEventListener('DOMContentLoaded', function () {
+  const currentYear = new Date().getFullYear();
+  document.getElementById('currentYear').textContent = currentYear;
+});
+
+document.addEventListener('DOMContentLoaded', function () {
   var menuIcon = document.getElementById('menu-icon');
   var overlay = document.getElementById('overlay-menu');
   var categoriesContainer = document.getElementById('categories-container');
