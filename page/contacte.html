@@ -57,20 +57,22 @@
                 <div class="form-content">
                     <h2>Formulari</h2>
                     <form id="contact-form">
-                        <label for="name">Nom</label>
-                        <input type="text" name="name" id="name" placeholder="Nom">
-
-                        <label for="telephone">Telèfon</label>
-                        <input type="tel" name="telephone" id="telephone" placeholder="Telèfon">
-
-                        <label for="email">Correu electronic</label>
-                        <input type="email" name="email" id="email" placeholder="xxxxx@xxxxx.xxx">
-
-                        <label for="coments">Comentaris</label>
-                        <textarea name="comments" id="comments" cols="30" rows="5" placeholder="Comentaris"></textarea>
+                        <label for="name">Nom:</label>
+                        <input type="text" id="name" name="name" />
+                      
+                        <label for="telephone">Telèfon:</label>
+                        <input type="text" id="telephone" name="telephone" />
+                      
+                        <label for="email">Correu electrònic:</label>
+                        <input type="email" id="email" name="email" />
+                      
+                        <label for="comments">Comentaris:</label>
+                        <textarea id="comments" name="comments"></textarea>
 
                         <input class="btn" type="submit" value="Enviar">
                         <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+                        <div id="form-errors" style="flex: 1; color: rgb(212, 68, 28); text-align: right;"></div>
                     </form>
                 </div>
 
