@@ -262,6 +262,7 @@ body {
     object-fit: cover;
     cursor: pointer;
     transition: transform 0.3s;
+    border-radius: 4px;
 }
 
 
@@ -315,6 +316,19 @@ body {
 #next, #prev {
     color: #f8f8f8;
 }
+
+@media screen and (max-width: 768px) {
+    .galeria-miniaturas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .galeria-miniaturas {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
 
 @media screen and (max-width: 450px) {
 
