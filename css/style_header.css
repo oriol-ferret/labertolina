@@ -156,7 +156,6 @@ footer {
     color: white;
 }
 
-
 @media (max-width: 580px) {
     .footerNav {
         display: none;
