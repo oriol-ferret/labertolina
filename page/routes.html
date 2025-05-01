@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <link rel="icon" href="../images/logo-curt.png">
+    <title>Rutes a La Bertolina</title>
+
+    <link rel="stylesheet" href="../css/style_header.css">
+    <link rel="stylesheet" href="../css/routes.css">
+</head>
+<body>
+    <header>
+        <div class="header">
+          <div id="menu-icon" class="menu-icon"><i class="fas fa-bars" onclick="mostraMenu()"></i></div>
+    
+          <a href="../index.html">Inici</a>
+          <a href="./interior.html">Interior</a>
+          <a href="./exterior.html">Exterior</a>
+          <a href="./historia.html">Història</a>
+          <a href="../index.html" id="imatge-logo"> <img src="../images/logo2023.png"> </a>
+          <a href="./entorn.html">Entorn</a>
+          <a href="./tarifes.html">Tarifes</a>
+          <a href="./disponibilitat.html">Disponibilitat</a>
+          <a href="./contacte.html">Contacte</a>
+        </div>
+      </header>
+
+    <div class="routes-container">
+        <h1>Rutes a La Bertolina</h1>
+        
+        <div class="routes-filters">
+            <label for="sort-select">Ordenar per:</label>
+            <select id="sort-select">
+                <option value="length-asc">Més curta a més llarga</option>
+                <option value="length-desc">Més llarga a més curta</option>
+                <option value="difficulty-asc">Dificultat baixa a alta</option>
+                <option value="difficulty-desc">Dificultat alta a baixa</option>
+            </select>
+
+            <label for="difficulty-filter">Filtrar per dificultat:</label>
+            <select id="difficulty-filter">
+                <option value="all">Totes</option>
+                <option value="baixa">Baixa</option>
+                <option value="mitja">Mitja</option>
+                <option value="alta">Alta</option>
+            </select>
+        </div>
+
+        <div id="routes-list" class="routes-list">
+            <!-- Routes will be dynamically populated by JavaScript -->
+        </div>
+    </div>
+
+    <script src="../js/routes.js"></script>
+</body>
+</html>
