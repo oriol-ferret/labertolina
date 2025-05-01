@@ -1,0 +1,334 @@
+/* Estilos para la página de detalles de ruta */
+.route-details-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+    padding: 20px;
+    font-family: 'Montserrat', sans-serif;
+    padding-top: 80px;
+}
+
+.route-details-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.route-gallery-container {
+    width: 60%; /* Ocupa el 60% del ancho */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.route-gallery-main {
+    width: 100%;
+}
+
+.route-gallery-main img {
+    width: 100%;
+    height: 500px; /* Altura más grande */
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.route-gallery-main img:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.route-gallery-thumbnail {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+    flex-shrink: 0;
+    border: 2px solid transparent;
+}
+
+.route-gallery-thumbnail.active {
+    opacity: 1;
+    border-color: #007bff;
+}
+
+.route-details-sidebar {
+    width: 40%; /* Ocupa el 40% del ancho */
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.route-title-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.route-title-container h1 {
+    text-align: center;
+}
+
+.route-external-links {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.route-external-links h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.external-links-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.external-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.external-link img {
+    width: 60px;
+    height: 60px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    object-fit: contain;
+}
+
+.external-link:hover {
+    transform: scale(1.05);
+}
+
+.external-link:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.route-stats {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.route-stat {
+    text-align: center;
+    flex: 1;
+    border-right: 1px solid #ddd;
+    padding: 0 15px;
+}
+
+.route-stat:last-child {
+    border-right: none;
+}
+
+.route-stat strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 0.9em;
+}
+
+.route-stat {
+    color: #666;
+}
+
+.route-description h2 {
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.external-links-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.external-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    transition: transform 0.3s ease;
+}
+
+.external-link img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.external-link:hover {
+    transform: scale(1.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .route-details-container {
+        padding-top: 100px !important;
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: stretch;
+    }
+
+    .route-gallery-container {
+        width: 100%;
+        order: 1;
+        margin-bottom: 20px;
+    }
+
+    .route-gallery-main {
+        width: 100%;
+    }
+
+    .route-gallery-main img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .route-details-sidebar {
+        width: 100%;
+        order: 2;
+        background-color: transparent;
+        padding: 0;
+        gap: 15px;
+    }
+
+    .route-stats {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+        background-color: #f4f4f4;
+        border-radius: 8px;
+    }
+
+    .route-stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #ddd;
+        padding: 10px 0;
+    }
+
+    .route-stat:last-child {
+        border-bottom: none;
+    }
+
+    .route-stat strong {
+        margin-right: 10px;
+        color: #333;
+    }
+
+    .route-gallery-thumbnails {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .route-gallery-thumbnail {
+        width: calc(33.33% - 10px);
+        max-width: 100px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    .route-description {
+        padding: 15px;
+        background-color: #f4f4f4;
+        border-radius: 8px;
+    }
+
+    .route-external-links {
+        padding: 15px;
+        background-color: #f4f4f4;
+        border-radius: 8px;
+    }
+
+    .external-links-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .external-link img {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@media (max-width: 600px) {
+    .route-details-container {
+        padding-top: 80px;
+    }
+
+    .route-details-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .route-gallery-container,
+    .route-details-sidebar {
+        width: 100%;
+    }
+
+    .route-gallery-main img {
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+        object-fit: cover;
+    }
+
+    .route-gallery-thumbnails {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+    }
+
+    .route-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .external-links-container {
+        display: flex;
+        justify-content: center;
+        gap: 35px;
+    }
+
+    .external-link img {
+        width: 40px;
+        height: 40px;
+    }
+}
