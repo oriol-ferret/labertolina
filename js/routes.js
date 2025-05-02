@@ -19,7 +19,7 @@ const routes = [
         longDescription: "La Volta a la Singlera és un recorregut circular que t'endinsa en un bosc meravellós ple de vida i tranquil·litat. Ideal per a famílies i principiants, aquest sender et permet gaudir de la natura en el seu estat més pur. Descobriràs una varietat de flora i fauna local, amb vistes impressionants de la vegetació i possibles encontres amb la fauna autòctona.",
         images: [
             "../images/entorn/DJI_0040.jpg",
-            "../images/entorn/DJI_0185.jpg",
+            "../images/entorn/DJI_0177.jpg",
             "../images/entorn/imatge5.jpg"
         ],
         links: {
