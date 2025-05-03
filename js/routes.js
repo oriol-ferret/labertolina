@@ -1,12 +1,10 @@
-// Función para abrir la página de detalles de una ruta
-function openRouteDetails(routeId) {
-    const route = routes.find(r => r.id === routeId);
-    if (route) {
-        localStorage.setItem('selectedRoute', JSON.stringify(route));
-        window.location.href = `route-details.html`;
-    }
+async function fetchRoutes() {
+    const response = await fetch('../data/routes-data.json');
+    if (!response.ok) throw new Error('No se pudo cargar el archivo de rutas');
+    return await response.json();
 }
 
+<<<<<<< Updated upstream
 // Route data - can be easily expanded or moved to a separate JSON file
 const routes = [
     {
@@ -130,10 +128,21 @@ const routes = [
         image: "../images/entorn/imatge13.jpg"
     }
 ];
+=======
+function openRouteDetails(routeId) {
+    fetchRoutes().then(routes => {
+        const route = routes.find(r => r.id === routeId);
+        if (route) {
+            localStorage.setItem('selectedRoute', JSON.stringify(route));
+            window.location.href = `route-details.html`;
+        }
+    });
+}
+>>>>>>> Stashed changes
 
 function renderRoutes(filteredRoutes) {
     const routesList = document.getElementById('routes-list');
-    routesList.innerHTML = ''; // Clear existing routes
+    routesList.innerHTML = '';
 
     filteredRoutes.forEach(route => {
         const routeCard = document.createElement('div');
@@ -155,48 +164,43 @@ function renderRoutes(filteredRoutes) {
 
 function sortRoutes(routes, criteria) {
     return routes.sort((a, b) => {
+        const difficultyOrder = { 'baixa': 1, 'mitja': 2, 'alta': 3 };
         switch(criteria) {
-            case 'length-asc':
-                return a.length - b.length;
-            case 'length-desc':
-                return b.length - a.length;
-            case 'difficulty-asc':
-                const difficultyOrder = { 'baixa': 1, 'mitja': 2, 'alta': 3 };
-                return difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty];
-            case 'difficulty-desc':
-                const difficultyOrderDesc = { 'baixa': 1, 'mitja': 2, 'alta': 3 };
-                return difficultyOrderDesc[b.difficulty] - difficultyOrderDesc[a.difficulty];
-            default:
-                return 0;
+            case 'length-asc': return a.length - b.length;
+            case 'length-desc': return b.length - a.length;
+            case 'difficulty-asc': return difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty];
+            case 'difficulty-desc': return difficultyOrder[b.difficulty] - difficultyOrder[a.difficulty];
+            default: return 0;
         }
     });
 }
 
 function filterRoutes(routes, difficulty) {
-    return difficulty === 'all' 
-        ? routes 
-        : routes.filter(route => route.difficulty === difficulty);
+    return difficulty === 'all' ? routes : routes.filter(route => route.difficulty === difficulty);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     const sortSelect = document.getElementById('sort-select');
     const difficultyFilter = document.getElementById('difficulty-filter');
-    let currentRoutes = [...routes];
 
-    // Initial render
-    renderRoutes(currentRoutes);
+    try {
+        let routes = await fetchRoutes();
+        let currentRoutes = [...routes];
 
-    // Sort event listener
-    sortSelect.addEventListener('change', (e) => {
-        currentRoutes = sortRoutes([...routes], e.target.value);
-        currentRoutes = filterRoutes(currentRoutes, difficultyFilter.value);
         renderRoutes(currentRoutes);
-    });
 
-    // Filter event listener
-    difficultyFilter.addEventListener('change', (e) => {
-        currentRoutes = filterRoutes(routes, e.target.value);
-        currentRoutes = sortRoutes(currentRoutes, sortSelect.value);
-        renderRoutes(currentRoutes);
-    });
+        sortSelect.addEventListener('change', () => {
+            currentRoutes = sortRoutes([...routes], sortSelect.value);
+            currentRoutes = filterRoutes(currentRoutes, difficultyFilter.value);
+            renderRoutes(currentRoutes);
+        });
+
+        difficultyFilter.addEventListener('change', () => {
+            currentRoutes = filterRoutes(routes, difficultyFilter.value);
+            currentRoutes = sortRoutes(currentRoutes, sortSelect.value);
+            renderRoutes(currentRoutes);
+        });
+    } catch (error) {
+        console.error("Error al cargar las rutas:", error);
+    }
 });

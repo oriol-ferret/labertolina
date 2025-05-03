@@ -1,10 +1,22 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     // Función para capitalizar la primera letra
     function capitalize(str) {
         return str.charAt(0).toUpperCase() + str.slice(1);
     }
 
     // Recuperar la ruta seleccionada del almacenamiento local
+    // Cargar las rutas desde routes-data.json
+    async function loadRoutes() {
+        try {
+            const response = await fetch('../data/routes-data.json');
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            console.error('Error loading routes:', error);
+            return [];
+        }
+    }
+
     const selectedRouteJson = localStorage.getItem('selectedRoute');
     
     if (selectedRouteJson) {
