@@ -7,7 +7,7 @@
       "elevation": 120,
       "description": "Un recorregut suau i encantador a través d'un bosc dens, perfecte per a famílies i principiants. Gaudeix de la natura i descobreix la tranquil·litat de la Singlera.",
       "longDescription": "La Volta a la Singlera és un recorregut circular que t'endinsa en un bosc meravellós ple de vida i tranquil·litat. Ideal per a famílies i principiants, aquest sender et permet gaudir de la natura en el seu estat més pur. Descobriràs una varietat de flora i fauna local, amb vistes impressionants de la vegetació i possibles encontres amb la fauna autòctona.",
-      "images": ["../images/entorn/DJI_0040.jpg", "../images/entorn/DJI_0171.jpg", "../images/entorn/imatge5.jpg"],
+      "images": ["../images/entorn/DJI_0040.jpg", "../images/entorn/DJI_0040.jpg", "../images/entorn/imatge5.jpg"],
       "links": {
         "wikiloc": "https://www.wikiloc.com/exemple-volta-singlera",
         "komoot": "https://www.komoot.com/exemple-volta-singlera",
@@ -71,13 +71,13 @@
       "elevation": 120,
       "description": "Un passeig relaxant que et transporta a través de camps de lavanda en flor. Ideal per desconnectar i gaudir d'un entorn natural meravellós.",
       "longDescription": "Un recorregut suau i encantador que et permet explorar els camps de lavanda i descobrir la tranquil·litat de l'entorn natural de Busa. Perfecte per a famílies i principiants que busquen una experiència relaxant i connectada amb la natura.",
-      "images": ["../images/entorn/DJI_0177.jpg", "../images/entorn/imatge8.jpg", "../images/entorn/imatge9.jpg"],
+      "images": ["../images/entorn/DJI_0171.jpg", "../images/entorn/imatge8.jpg", "../images/entorn/imatge9.jpg"],
       "links": {
         "wikiloc": "https://www.wikiloc.com/exemple-font-busa",
         "komoot": "https://www.komoot.com/exemple-font-busa",
         "strava": "https://www.strava.com/routes/exemple-font-busa"
       },
-      "image": "../images/entorn/DJI_0177.jpg"
+      "image": "../images/entorn/DJI_0171.jpg"
     },
     {
       "id": "sant-pere-graudescales",
