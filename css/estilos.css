@@ -8,8 +8,37 @@ body {
 .video-section, .video-container video {
     width: 100%;
     height: 100vh;
-    object-fit: cover;
     position: relative;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#yt-bg-player, .video-container iframe {
+    position: absolute !important;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 177.77vh;
+    min-width: 100%;
+    height: 56.25vw;
+    min-height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
 }
 
 /*Text Presentacio Casa*/
