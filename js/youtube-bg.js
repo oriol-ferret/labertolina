@@ -20,7 +20,7 @@ function onYouTubeIframeAPIReady() {
     var player = new YT.Player('yt-bg-player', {
         height: '100%',
         width: '100%',
-        videoId: 'ZdLVNVDOpCY', // ID del video de YouTube
+        videoId: '1lPBVufd5z4', // ID del video de YouTube
         playerVars: {
             autoplay: 1,
             controls: 0,
@@ -29,7 +29,7 @@ function onYouTubeIframeAPIReady() {
             rel: 0,
             loop: 1,
             mute: 1,
-            playlist: 'ZdLVNVDOpCY', // Loop de video
+            playlist: '1lPBVufd5z4', // Loop de video
             fs: 0,
             cc_load_policy: 0,
             iv_load_policy: 3,
