@@ -7,12 +7,17 @@ body {
         display: none !important;
     }
 
-    #zhcal-root td.zhcal_month, #zhcal-root tr.zhcal_month_days td {
+    #zhcal-root th.zhcal_month {
         border-top: 1px black solid !important;
         border-bottom: 1px black solid !important;
         color: black !important;
         text-shadow: none !important;
         background-image: none !important;
+    }
+
+    #zhcal-root th:not(.zhcal_month) {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
     }
 }
 
